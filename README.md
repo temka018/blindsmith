@@ -1,5 +1,8 @@
 # blindsmith
 
+[![CI](https://github.com/temka018/blindsmith/actions/workflows/ci.yml/badge.svg)](https://github.com/temka018/blindsmith/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 `blindsmith` lets an untrusted cloud LLM synthesize and iteratively debug Python solvers, parsers, and audit rules against a sensitive local dataset without exposing raw rows, error tracebacks, or single-record predicates.
 
 When LLM-generated code crashes or fails invariants on messy local data, existing agent workflows either leak failing records in stack traces or hide the error and leave the model guessing blindly. `blindsmith` closes that loop using differentially private failure selection paired with data-independent counterexample synthesis.
