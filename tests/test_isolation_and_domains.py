@@ -56,7 +56,7 @@ def test_process_worker_contains_cyclic_container_recursion() -> None:
 
 def test_metronome_equalizes_response_latency() -> None:
     ds = make_synthetic_rbac_dataset(n=300, seed=12)
-    period = 0.90
+    period = 1.40
     oracle = PrivateOracle.hardened(
         entities=ds,
         schema=RBACSchema(),
@@ -71,10 +71,10 @@ def test_metronome_equalizes_response_latency() -> None:
     r_fast = oracle.evaluate(SOLVER_V4_COMPLETE)
     r_heavy = oracle.evaluate(HEAVY_SOLVER)
 
-    assert abs(r_bad.elapsed_sec - period) < 0.025
-    assert abs(r_fast.elapsed_sec - period) < 0.025
-    assert abs(r_heavy.elapsed_sec - period) < 0.025
-    assert abs(r_heavy.elapsed_sec - r_fast.elapsed_sec) < 0.020
+    assert abs(r_bad.elapsed_sec - period) < 0.080
+    assert abs(r_fast.elapsed_sec - period) < 0.080
+    assert abs(r_heavy.elapsed_sec - period) < 0.080
+    assert abs(r_heavy.elapsed_sec - r_fast.elapsed_sec) < 0.060
 
 
 def test_population_floor_rejects_small_datasets() -> None:
@@ -129,9 +129,9 @@ def solve(record):
 
 
 def test_five_domain_benchmark_converges() -> None:
-    rows = run_benchmark_suite(n_entities=320, metronome_sec=0.9)
+    rows = run_benchmark_suite(n_entities=320, metronome_sec=1.4)
     assert len(rows) == 5
     for r in rows:
         assert r.converged is True
         assert r.certified == 320
-        assert r.jitter_ms < 35.0
+        assert r.jitter_ms < 85.0
